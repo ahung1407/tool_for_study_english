@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 15px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    h2 {
+      margin-top: 0;
+      color: #333;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 8px;
+      background-color: #0078d4;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005a9e;
+    }
+    #status {
+      margin-top: 10px;
+      font-size: 0.9em;
+      text-align: center;
+    }
+    .success {
+      color: green;
+    }
+    .error {
+      color: red;
+    }
+    .voice-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 5px;
+      margin-bottom: 8px;
+    }
+    .voice-row select {
+      margin-bottom: 0;
+      flex: 1;
+    }
+    .fav-add-btn {
+      width: auto;
+      padding: 8px 10px;
+      background-color: #f3f3f3;
+      color: #333;
+      border: 1px solid #ccc;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .fav-add-btn:hover {
+      background-color: #e6e6e6;
+    }
+    .fav-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .fav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 14px;
+      border: 1px solid #d0d7de;
+      background-color: #f6f8fa;
+      color: #24292f;
+      font-size: 12px;
+      cursor: pointer;
+      max-width: 100%;
+    }
+    .fav-chip.active {
+      background-color: #0078d4;
+      color: #fff;
+      border-color: #0078d4;
+    }
+    .fav-chip-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 210px;
+    }
+    .fav-chip-remove {
+      font-weight: bold;
+      opacity: 0.75;
+      padding: 0 2px;
+    }
+    .fav-chip-remove:hover {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <h2>Cài đặt Gemini AI</h2>
+  
+  <label for="apiKey">Nhập Gemini API Key:</label>
+  <input type="password" id="apiKey" placeholder="Dán API Key của bạn vào đây">
+  
+  <div style="margin-bottom: 15px;">
+    <label for="ttsRate">Tốc độ đọc giọng nói: <span id="rateValue" style="font-weight: bold; color: #0078d4;">1.0</span>x</label>
+    <input type="range" id="ttsRate" min="0.5" max="2.0" step="0.1" value="1.0" style="width: 100%; margin-top: 5px;">
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label for="ttsLangMode">Ngôn ngữ giọng đọc:</label>
+    <select id="ttsLangMode" style="margin-top: 5px;">
+      <option value="auto">Tự động nhận diện</option>
+      <option value="en-US">Luôn đọc Tiếng Anh (en-US)</option>
+      <option value="vi-VN">Luôn đọc Tiếng Việt (vi-VN)</option>
+      <option value="ko-KR">Luôn đọc Tiếng Hàn (ko-KR)</option>
+    </select>
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label for="ttsVoiceName">Giọng đọc cụ thể (tùy chọn):</label>
+    <input type="text" id="voiceSearchInput" placeholder="Tìm nhanh giọng (vd: ko-KR, SunHi, Andrew, vi-VN)..." style="margin-top: 5px; margin-bottom: 6px;">
+    <div class="voice-row" style="margin-top: 0;">
+      <select id="ttsVoiceName">
+        <option value="auto">Tự động chọn giọng hay nhất</option>
+      </select>
+      <button type="button" id="addFavoriteVoiceBtn" class="fav-add-btn" title="Lưu giọng đang chọn vào danh sách yêu thích">⭐ Lưu</button>
+    </div>
+    <div id="favoriteVoicesList" class="fav-list"></div>
+  </div>
+
+  <button id="saveBtn">Lưu Cấu Hình</button>
+  <div id="status"></div>
+  <p style="font-size: 0.8em; color: #666; margin-top: 15px;">
+    Lấy API Key tại <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>.
+  </p>
+  <script src="popup.js"></script>
+</body>
+</html>
